@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <style>
+        .login-container {
+            width: 300px;
+            margin: 100px auto;
+            padding: 20px;
+            background-color: #f4f4f4;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-container h2 {
+            text-align: center;
+        }
+
+        .login-container form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-container input, .login-container button {
+            margin: 8px 0;
+            padding: 8px;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="login-container">
+
+<div th:if="${message}" class="success-message" th:text="${message}"></div>
+<div th:if="${error}" class="error-message" th:text="${error}"></div>
+
+    <h2>Login</h2>
+    <h6 style="text-align:center;">Sign in to continue</h6>
+
+    <!-- Display error message -->
+    <div th:if="${param.error}" style="color:red; text-align:center;">
+        Invalid email or password
+    </div>
+
+    <!-- Login form -->
+    <form th:action="@{/login-user}" method="post">
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Log in</button>
+    </form>
+
+    <!-- Extra links -->
+    <div class="links">
+        <a th:href="@{/forgot-password}">Forgot Password?</a> <br/>
+        <a th:href="@{/create}">Create New</a>
+    </div>
+</div>
+</body>
+</html>
